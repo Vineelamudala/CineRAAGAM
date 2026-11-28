@@ -22,7 +22,7 @@ export function Sidebar({ pathname, open, inert, onNavigate, onClose, closeRef, 
       <div className="brand-lockup">
         <div className="brand-mark" aria-hidden="true"><AudioLines size={22} /></div>
         <div>
-          <div className="brand-name">cine<span>raagam</span></div>
+          <div className="brand-name">cine<span lang="te" className="te-word">రాగం</span></div>
           <div className="brand-tag">TELUGU MUSIC, DAILY</div>
         </div>
         <button ref={closeRef} className="mobile-close icon-button" onClick={onClose} aria-label="Close menu"><X size={19} /></button>

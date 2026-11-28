@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { ServiceWorker } from '@/components/pwa/ServiceWorker';
 import { SITE_DESCRIPTION as description, SITE_NAME, SITE_URL } from '@/lib/site';
-import { dmMono, dmSans, playfair } from './fonts';
+import { dmMono, dmSans, notoTelugu, playfair } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${dmMono.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${dmMono.variable} ${playfair.variable} ${notoTelugu.variable}`}>
       <body>
         {/* Tells search engines the site's name (and its spellings) so a search for "Cineraagam" finds it. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD).replace(/</g, '\\u003c') }} />

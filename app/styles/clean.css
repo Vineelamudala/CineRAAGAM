@@ -6,6 +6,23 @@
    - a clear banner for a wrong guess or a skip, and a guess history
    ========================================================== */
 
+/* ---- Telugu words (the రాగం in the brand): Telugu font, no letter-spacing
+   (spacing pulls Telugu letter shapes apart) ---- */
+.te-word { font-family: var(--font-telugu), 'Noto Sans Telugu', 'Nirmala UI', 'Telugu Sangam MN', sans-serif; letter-spacing: 0; font-weight: 700; }
+.brand-name .te-word { margin-left: 0.03em; font-size: 1.04em; vertical-align: -0.04em; }
+/* "సినీ రాగం" brand line above the home tagline, in the silver foil highlight */
+.hero-brand {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.25;
+  background: var(--foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px var(--foil-glow));
+}
+@media (max-width: 620px) { .hero-brand { font-size: 26px; margin-bottom: 8px; } }
+
 /* ---- Calmer labels: tighter letter-spacing on the small uppercase text ---- */
 .eyebrow, .challenge-label, .audio-kicker, .guess-section > label, .rail-title,
 .bottom-strip-title, .countdown-label, .side-label, .streak-top, .clip-step .step-title {
