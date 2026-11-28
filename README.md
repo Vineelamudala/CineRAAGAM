@@ -99,8 +99,8 @@ creates player sessions.
    that browser's anonymous player identity.
 3. **Movies & clips:** find the movie (the Wikidata catalogue is already loaded)
    and add the main cast in billing order. Then upload clips: pick any audio file,
-   choose a 5–20 s section and preview it. The browser re-encodes just that section
-   into a new WebM/Opus file, so no title/artist/album tags survive, and stores it
+   choose a 5–30 s section and preview it. The browser re-encodes just that section
+   into a new MP3 file (plays on every phone), so no title/artist/album tags survive, and stores it
    under a random name.
 4. **Schedule:** pick a date, the movie, and a Hard, Medium and Easy clip, then
    publish. The Overview shows the next 14 days and flags gaps.
@@ -184,7 +184,7 @@ utilities on the same element. Retire them as each component is rebuilt.
   Wikidata movie catalogue.
 - [x] **Phase 3 — Admin:** separate login with optional 2-step verification
   (enforced by RLS), operator CLI, movies/cast editor, in-browser clip cutter and
-  re-encoder (5–20 s, metadata stripped), scheduling with a played-challenge lock,
+  re-encoder (5–30 s, metadata stripped), scheduling with a played-challenge lock,
   player moderation.
 - [x] **Phase 4 — Progress:** streaks (in challenge days), statistics with a
   guess distribution, daily history (all on one Your Stats page), weekly and all-time leaderboards, live sidebar

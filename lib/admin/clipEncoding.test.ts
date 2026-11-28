@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { canCutClip, clampSelection, formatSeconds, waveformPeaks } from './clipEncoding';
 
 describe('clampSelection', () => {
-  it('keeps clips between 5 and 20 seconds', () => {
+  it('keeps clips between 5 and 30 seconds', () => {
     expect(clampSelection(0, 3, 200)).toEqual({ start: 0, length: 5 });
-    expect(clampSelection(0, 45, 200)).toEqual({ start: 0, length: 20 });
+    expect(clampSelection(0, 45, 200)).toEqual({ start: 0, length: 30 });
+    expect(clampSelection(0, 25, 200)).toEqual({ start: 0, length: 25 });
     expect(clampSelection(10, 12.34, 200)).toEqual({ start: 10, length: 12.3 });
   });
 

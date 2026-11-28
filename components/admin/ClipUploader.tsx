@@ -10,7 +10,7 @@ import { encodeMp3, MP3_SAMPLE_RATE } from '@/lib/admin/mp3';
 type Phase = 'idle' | 'decoding' | 'ready' | 'encoding' | 'uploading' | 'error';
 
 /**
- * Upload a clip for a movie: pick any audio file, choose a 5–20 s section,
+ * Upload a clip for a movie: pick any audio file, choose a 5–30 s section,
  * preview it, then the browser renders just that section into a brand-new
  * MP3 file (with a short fade). Re-encoding drops all original tags
  * (title, album, artist…) so the file can never reveal the movie, and it is

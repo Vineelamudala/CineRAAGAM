@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = { title: 'How to Play' };
 
 const RULES: [string, string, string][] = [
-  ['01', 'Listen to the hard clue', 'A short BGM or song interlude (5–20 seconds) from a Telugu movie. Replay it as often as you like.'],
+  ['01', 'Listen to the hard clue', 'A short BGM or song interlude (5–30 seconds) from a Telugu movie. Replay it as often as you like.'],
   ['02', 'Pick your guess', 'Start typing a movie name and choose it from the suggestions. You get one guess per clue.'],
   ['03', 'Wrong or skip? Easier clue', 'A wrong guess or a skip unlocks the next, easier clue: Hard, then Medium, then Easy.'],
   ['04', 'Earn points', 'Solve on clue 1 for 3 points, clue 2 for 2 points, clue 3 for 1 point. Not solved: 0 points.'],
