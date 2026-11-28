@@ -76,10 +76,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
-        <figure className="quote-band">
-          <blockquote lang="te">ప్రతి రాగం ఒక జ్ఞాపకం.</blockquote>
-          <figcaption>Every tune is a memory.</figcaption>
-        </figure>
         <footer className="footer">
           <span>© {new Date().getFullYear()} CINERAAGAM</span>
           <span>MADE FOR THE LOVE OF TELUGU CINEMA <span className="footer-heart" aria-hidden="true">♥</span></span>

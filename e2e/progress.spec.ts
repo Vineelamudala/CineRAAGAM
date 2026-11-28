@@ -118,7 +118,8 @@ test('share buttons: X, WhatsApp and Facebook with a spoiler-free message', asyn
   expect(whatsapp).toMatch(/^https:\/\/wa\.me\/\?text=/);
   expect(facebook).toMatch(/^https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=/);
   const message = decodeURIComponent(whatsapp.split('text=')[1]);
-  expect(message).toContain('🎵 Cineraagam #');
+  expect(message).toMatch(/^#\d+🎵 Cineraagam\n/);
+  expect(message).toContain('🔗 - http');
   expect(message).toContain('⬛⬛⬛'); // three skipped clues
   expect(message.toLowerCase()).not.toContain(ANSWER.toLowerCase()); // never spoils the answer
 });

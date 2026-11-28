@@ -2,34 +2,34 @@ import { describe, expect, it } from 'vitest';
 import { buildShareText, shareLinks } from './share';
 
 describe('buildShareText', () => {
-  it('is short: title, squares with points, one line, link, hashtag', () => {
-    expect(buildShareText({ challengeNumber: 3, results: ['correct'], points: 3, url: 'https://cineraagam.vercel.app' })).toBe(
-      '🎵 Cineraagam #3\n🟩⬜⬜ · 3 pts\nGot it in 1 clue! Can you? 👇\nhttps://cineraagam.vercel.app\n#Cineraagam',
+  it('matches the owner’s format exactly', () => {
+    expect(buildShareText({ challengeNumber: 4, results: ['correct'], points: 3, streak: 4, url: 'https://cineraagam.vercel.app' })).toBe(
+      '#4🎵 Cineraagam\n🟩⬜⬜ · 3 pts · Streak - 4 days 🔥\nGot it in 1 clue! Can you? 👇\n🔗 - https://cineraagam.vercel.app\n#Cineraagam',
     );
   });
 
   it('counts the clues used for later solves', () => {
     expect(buildShareText({ challengeNumber: 3, results: ['wrong', 'correct'], points: 2 })).toBe(
-      '🎵 Cineraagam #3\n🟥🟩⬜ · 2 pts\nGot it in 2 clues! Can you? 👇\n#Cineraagam',
+      '#3🎵 Cineraagam\n🟥🟩⬜ · 2 pts\nGot it in 2 clues! Can you? 👇\n#Cineraagam',
     );
     expect(buildShareText({ challengeNumber: 1, results: ['skipped', 'wrong', 'correct'], points: 1 })).toContain('⬛🟥🟩 · 1 pt');
   });
 
   it('handles a miss', () => {
     expect(buildShareText({ challengeNumber: 3, results: ['wrong', 'skipped', 'wrong'], points: 0, url: 'https://example.org' })).toBe(
-      '🎵 Cineraagam #3\n🟥⬛🟥 · 0 pts\nMissed it 😅 Can you guess it? 👇\nhttps://example.org\n#Cineraagam',
+      '#3🎵 Cineraagam\n🟥⬛🟥 · 0 pts\nMissed it 😅 Can you guess it? 👇\n🔗 - https://example.org\n#Cineraagam',
     );
   });
 
-  it('adds the streak on the score line when it is longer than one day', () => {
-    expect(buildShareText({ challengeNumber: 9, results: ['correct'], points: 3, streak: 4 })).toContain('🟩⬜⬜ · 3 pts · 🔥 4 days');
-    expect(buildShareText({ challengeNumber: 9, results: ['correct'], points: 3, streak: 1 })).not.toContain('🔥');
+  it('adds the streak on the score line only when it is longer than one day', () => {
+    expect(buildShareText({ challengeNumber: 9, results: ['correct'], points: 3, streak: 4 })).toContain('🟩⬜⬜ · 3 pts · Streak - 4 days 🔥');
+    expect(buildShareText({ challengeNumber: 9, results: ['correct'], points: 3, streak: 1 })).not.toContain('Streak');
   });
 
   it('never mentions points or streaks for Time Travel games', () => {
     const text = buildShareText({ challengeNumber: 5, results: ['wrong', 'correct'], points: 0, streak: 9, timeTravel: true });
     expect(text).toContain('🟥🟩⬜ · Time Travel');
-    expect(text).not.toMatch(/pts?\b|🔥/);
+    expect(text).not.toMatch(/pts?\b|Streak|🔥/);
   });
 
   it('always ends with #Cineraagam', () => {

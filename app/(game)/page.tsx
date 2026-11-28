@@ -26,6 +26,12 @@ export default function TodayPage() {
         <DailyGame />
         <RightRail />
       </div>
+
+      {/* The quote is on the Today page only. */}
+      <figure className="quote-band">
+        <blockquote lang="te">ప్రతి రాగం ఒక జ్ఞాపకం.</blockquote>
+        <figcaption>Every tune is a memory.</figcaption>
+      </figure>
     </>
   );
 }

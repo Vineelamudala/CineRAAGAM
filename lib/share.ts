@@ -20,16 +20,16 @@ export function buildShareText(opts: {
   const squares = Array.from({ length: TOTAL_CLUES }, (_, i) => (results[i] ? MARK[results[i]] : UNUSED)).join('');
   const solved = results.includes('correct');
   const clue = results.length;
-  // Short and simple: squares with points (and streak), one line, the link, the hashtag.
+  // The owner's format: number + title, squares with points (and streak), one line, the link, the hashtag.
   const score = [
     squares,
     timeTravel ? 'Time Travel' : `${points} ${points === 1 ? 'pt' : 'pts'}`,
-    !timeTravel && streak && streak > 1 ? `🔥 ${streak} days` : '',
+    !timeTravel && streak && streak > 1 ? `Streak - ${streak} days 🔥` : '',
   ].filter(Boolean).join(' · ');
   const line = solved
     ? `Got it in ${clue} ${clue === 1 ? 'clue' : 'clues'}! Can you? 👇`
     : 'Missed it 😅 Can you guess it? 👇';
-  return [`🎵 Cineraagam #${challengeNumber}`, score, line, url, '#Cineraagam'].filter(Boolean).join('\n');
+  return [`#${challengeNumber}🎵 Cineraagam`, score, line, url && `🔗 - ${url}`, '#Cineraagam'].filter(Boolean).join('\n');
 }
 
 /**

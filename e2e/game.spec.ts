@@ -238,10 +238,13 @@ test.describe('navigation', () => {
   test('every section has its own URL', async ({ page, isMobile }) => {
     await page.goto('/');
     await skipName(page);
+    await expect(page.locator('.quote-band')).toContainText('ప్రతి రాగం ఒక జ్ఞాపకం.');
     for (const [label, path] of [['Time Travel', '/time-travel'], ['Leaderboard', '/leaderboard'], ['Your Stats', '/stats'], ['How to Play', '/how-to-play']]) {
       if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click();
       await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: label }).click();
       await expect(page).toHaveURL(path);
+      await expect(page.locator('.quote-band')).toHaveCount(0); // the quote is on Today only
+      await expect(page.locator('footer')).toContainText('MADE FOR THE LOVE OF TELUGU CINEMA');
     }
     await page.goBack();
     await expect(page).toHaveURL('/stats');
