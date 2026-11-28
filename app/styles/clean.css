@@ -30,6 +30,18 @@
 }
 @media (max-width: 620px) { .hero-brand { font-size: 28px; margin-bottom: 8px; } }
 
+/* Centred masthead (brand + label) above the headline row */
+.hero-masthead { padding: 30px 0 4px; text-align: center; }
+.hero-masthead .eyebrow { justify-content: center; }
+.hero-masthead + .welcome-row { padding-top: 14px; }
+.hero-masthead + .welcome-row h1 { margin-top: 0; }
+@media (max-width: 620px) {
+  .hero-masthead { padding: 20px 0 2px; }
+  .hero-masthead .eyebrow { gap: 7px; font-size: 9px; }
+  .hero-masthead .eyebrow-line { width: 16px; }
+  .hero-masthead + .welcome-row { padding-top: 12px; }
+}
+
 /* ---- Calmer labels: tighter letter-spacing on the small uppercase text ---- */
 .eyebrow, .challenge-label, .audio-kicker, .guess-section > label, .rail-title,
 .bottom-strip-title, .countdown-label, .side-label, .streak-top, .clip-step .step-title {
