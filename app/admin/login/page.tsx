@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
         <div className="mb-6 flex items-center gap-3">
           <span className="brand-mark h-10! w-10! rounded-xl!" aria-hidden="true"><AudioLines size={18} /></span>
           <div>
-            <h1 className="m-0 text-[18px] font-extrabold tracking-[-0.03em]">Cineraagam admin</h1>
+            <h1 className="m-0 text-[18px] font-extrabold tracking-[-0.03em]">cine<span lang="te" className="te-word brand-te">రాగం</span> admin</h1>
             <p className="m-0 text-[11px] text-muted">For the people who run the show.</p>
           </div>
         </div>

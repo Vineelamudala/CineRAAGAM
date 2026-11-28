@@ -32,7 +32,7 @@ test.describe('daily game (server-validated)', () => {
 
   test('shows clue 1 as Hard · 3 pts and no difficulty dropdown', async ({ page }) => {
     await expect(page.getByRole('combobox', { name: 'Difficulty' })).toHaveCount(0);
-    await expect(page.getByText(/TODAY’S CHALLENGE/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Today’s challenge #\d+/ })).toBeAttached();
   });
 
   test('clue audio loads and plays; replay does not use up a clue', async ({ page }) => {

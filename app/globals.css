@@ -7,27 +7,29 @@
 @import './styles/cinema.css';
 @import './styles/readability.css';
 @import './styles/clean.css';
+@import './styles/concert.css';
 
-/* Accent colour for the whole app. Every accent shade (text, glows, borders,
-   tinted near-black panels) is derived from these two values:
-     --accent-h  hue in degrees (e.g. 40 = gold, 260 = the prototype's violet)
+/* Accent colour for the older theme layers. Every derived accent shade (text,
+   glows, borders, tinted near-black panels) comes from these two values:
+     --accent-h  hue in degrees
      --accent-s  saturation multiplier (1 = vivid, 0 = pure grey)
-   Current: silver / platinum grey (a whisper of cool tint so it reads as metal). */
-:root { --accent-h: 220; --accent-s: 0.08; }
+   Current: Sandalwood (warm brown + sandal-cream), see styles/concert.css. */
+:root { --accent-h: 36; --accent-s: 0.35; }
 
-/* Design tokens — use as Tailwind classes, e.g. bg-panel, text-accent, border-line. */
+/* Design tokens (Sandalwood) — Tailwind classes such as bg-panel, text-accent,
+   border-line. The admin console is styled entirely with these. */
 @theme inline {
-  --color-bg: hsl(calc(var(--accent-h) - 20) calc(14.3% * var(--accent-s)) 1.4%);
-  --color-panel: hsl(calc(var(--accent-h) - 20) calc(12.0% * var(--accent-s)) 4.9%);
-  --color-panel-2: hsl(calc(var(--accent-h) - 20) calc(10.5% * var(--accent-s)) 7.5%);
-  --color-line: hsl(calc(var(--accent-h) - 10) calc(7.9% * var(--accent-s)) 14.9%);
-  --color-muted: hsl(calc(var(--accent-h) - 5) calc(5.2% * var(--accent-s)) 54.9%);
-  --color-text: hsl(calc(var(--accent-h) + 3) calc(50.0% * var(--accent-s)) 96.9%);
-  --color-accent: hsl(calc(var(--accent-h) - 5) calc(100.0% * var(--accent-s)) 80.2%);      /* primary purple */
-  --color-accent-strong: hsl(calc(var(--accent-h) - 3) calc(72.9% * var(--accent-s)) 66.7%);
+  --color-bg: #12100d;
+  --color-panel: #1b1814;
+  --color-panel-2: #221e19;
+  --color-line: #2e2923;
+  --color-muted: #a99d8b;
+  --color-text: #f4eee5;
+  --color-accent: #e3d2b4;
+  --color-accent-strong: #c9b38e;
   --color-cyan: #67e8f9;        /* secondary accent */
   --color-cyan-strong: #22c5dc;
-  --color-gold: #f3bd70;
+  --color-gold: #e3d2b4;
   --color-success: #9ed9b0;
   --color-danger: #f2a1a8;
 

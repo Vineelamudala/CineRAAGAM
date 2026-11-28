@@ -2,46 +2,40 @@ import { describe, expect, it } from 'vitest';
 import { buildShareText, shareLinks } from './share';
 
 describe('buildShareText', () => {
-  it('shows per-clue results, points, a fitting challenge and the hashtag for a win', () => {
-    expect(buildShareText({ challengeNumber: 3, results: ['wrong', 'correct'], points: 2, url: 'https://cineraagam.vercel.app' })).toBe(
-      '🎵 Cineraagam #3\n🟥🟩⬜\nI cracked today’s movie on clue 2/3 · 2 points 🎬\nCan you get it in fewer clues? 👇\nhttps://cineraagam.vercel.app\n#Cineraagam',
+  it('is short: title, squares with points, one line, link, hashtag', () => {
+    expect(buildShareText({ challengeNumber: 3, results: ['correct'], points: 3, url: 'https://cineraagam.vercel.app' })).toBe(
+      '🎵 Cineraagam #3\n🟩⬜⬜ · 3 pts\nGot it in 1 clue! Can you? 👇\nhttps://cineraagam.vercel.app\n#Cineraagam',
     );
   });
 
-  it('celebrates a first-clue solve and asks friends to match it (it cannot be beaten)', () => {
-    const text = buildShareText({ challengeNumber: 7, results: ['correct'], points: 3 });
-    expect(text).toContain('I named today’s movie on the very first clue! 3 points 🎯');
-    expect(text).toContain('Can you match that? 👇');
-    expect(text).not.toMatch(/beat|fewer/);
+  it('counts the clues used for later solves', () => {
+    expect(buildShareText({ challengeNumber: 3, results: ['wrong', 'correct'], points: 2 })).toBe(
+      '🎵 Cineraagam #3\n🟥🟩⬜ · 2 pts\nGot it in 2 clues! Can you? 👇\n#Cineraagam',
+    );
+    expect(buildShareText({ challengeNumber: 1, results: ['skipped', 'wrong', 'correct'], points: 1 })).toContain('⬛🟥🟩 · 1 pt');
+  });
+
+  it('handles a miss', () => {
+    expect(buildShareText({ challengeNumber: 3, results: ['wrong', 'skipped', 'wrong'], points: 0, url: 'https://example.org' })).toBe(
+      '🎵 Cineraagam #3\n🟥⬛🟥 · 0 pts\nMissed it 😅 Can you guess it? 👇\nhttps://example.org\n#Cineraagam',
+    );
+  });
+
+  it('adds the streak on the score line when it is longer than one day', () => {
+    expect(buildShareText({ challengeNumber: 9, results: ['correct'], points: 3, streak: 4 })).toContain('🟩⬜⬜ · 3 pts · 🔥 4 days');
+    expect(buildShareText({ challengeNumber: 9, results: ['correct'], points: 3, streak: 1 })).not.toContain('🔥');
+  });
+
+  it('never mentions points or streaks for Time Travel games', () => {
+    const text = buildShareText({ challengeNumber: 5, results: ['wrong', 'correct'], points: 0, streak: 9, timeTravel: true });
+    expect(text).toContain('🟥🟩⬜ · Time Travel');
+    expect(text).not.toMatch(/pts?\b|🔥/);
   });
 
   it('always ends with #Cineraagam', () => {
     for (const results of [['correct'], ['wrong', 'wrong', 'skipped'], ['skipped', 'correct']] as const) {
       expect(buildShareText({ challengeNumber: 2, results: [...results], points: 0, url: 'https://x.org' }).endsWith('\n#Cineraagam')).toBe(true);
     }
-  });
-
-  it('uses singular "point" for a third-clue solve', () => {
-    expect(buildShareText({ challengeNumber: 1, results: ['skipped', 'wrong', 'correct'], points: 1 })).toContain('clue 3/3 · 1 point 🎬');
-  });
-
-  it('handles a loss', () => {
-    expect(buildShareText({ challengeNumber: 3, results: ['wrong', 'skipped', 'wrong'], points: 0, url: 'https://example.org' })).toBe(
-      '🎵 Cineraagam #3\n🟥⬛🟥\nToday’s movie stumped me 😅\nCan you guess it? 👇\nhttps://example.org\n#Cineraagam',
-    );
-  });
-
-  it('adds the streak when it is longer than one day', () => {
-    expect(buildShareText({ challengeNumber: 9, results: ['correct'], points: 3, streak: 4 })).toContain('🔥 4-day streak');
-    expect(buildShareText({ challengeNumber: 9, results: ['correct'], points: 3, streak: 1 })).not.toContain('streak');
-  });
-
-  it('never mentions points or streaks for Time Travel games', () => {
-    const text = buildShareText({ challengeNumber: 5, results: ['wrong', 'correct'], points: 0, streak: 9, timeTravel: true });
-    expect(text).toContain('I cracked this Time Travel movie on clue 2/3 🎬');
-    expect(text).toContain('Can you crack it? 👇');
-    expect(text).not.toMatch(/point|streak/);
-    expect(buildShareText({ challengeNumber: 5, results: ['wrong', 'skipped', 'wrong'], points: 0, timeTravel: true })).toContain('This Time Travel movie stumped me 😅');
   });
 
   it('builds X, WhatsApp and Facebook share links', () => {

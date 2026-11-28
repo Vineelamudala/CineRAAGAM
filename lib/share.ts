@@ -20,21 +20,16 @@ export function buildShareText(opts: {
   const squares = Array.from({ length: TOTAL_CLUES }, (_, i) => (results[i] ? MARK[results[i]] : UNUSED)).join('');
   const solved = results.includes('correct');
   const clue = results.length;
-  const pts = `${points} ${points === 1 ? 'point' : 'points'}`;
-  const headline = timeTravel
-    ? solved ? `I cracked this Time Travel movie on clue ${clue}/${TOTAL_CLUES} 🎬` : 'This Time Travel movie stumped me 😅'
-    : !solved
-      ? 'Today’s movie stumped me 😅'
-      : clue === 1
-        ? `I named today’s movie on the very first clue! ${pts} 🎯`
-        : `I cracked today’s movie on clue ${clue}/${TOTAL_CLUES} · ${pts} 🎬`;
-  const streakLine = !timeTravel && streak && streak > 1 ? `🔥 ${streak}-day streak` : undefined;
-  // A challenge that makes sense for the result: nobody can beat a first-clue solve, only match it.
-  const invite = !solved ? 'Can you guess it? 👇'
-    : timeTravel ? 'Can you crack it? 👇'
-    : clue === 1 ? 'Can you match that? 👇'
-    : 'Can you get it in fewer clues? 👇';
-  return [`🎵 Cineraagam #${challengeNumber}`, squares, headline, streakLine, invite, url, '#Cineraagam'].filter(Boolean).join('\n');
+  // Short and simple: squares with points (and streak), one line, the link, the hashtag.
+  const score = [
+    squares,
+    timeTravel ? 'Time Travel' : `${points} ${points === 1 ? 'pt' : 'pts'}`,
+    !timeTravel && streak && streak > 1 ? `🔥 ${streak} days` : '',
+  ].filter(Boolean).join(' · ');
+  const line = solved
+    ? `Got it in ${clue} ${clue === 1 ? 'clue' : 'clues'}! Can you? 👇`
+    : 'Missed it 😅 Can you guess it? 👇';
+  return [`🎵 Cineraagam #${challengeNumber}`, score, line, url, '#Cineraagam'].filter(Boolean).join('\n');
 }
 
 /**

@@ -1,27 +1,32 @@
 'use client';
 
 import Link from 'next/link';
-import { CalendarDays, ChartNoAxesCombined, Flame, Trophy } from 'lucide-react';
 import { RailWeek } from '@/components/WeekStrip';
 import { useStats } from '@/lib/player/StatsProvider';
 
-/** Player snapshot next to the game: live streak, weekly rank, win rate and this week. */
+/** Player snapshot under the game ("Concert Hall" stats strip): streak, weekly rank, win rate and this week. */
 export function RightRail() {
   const { stats } = useStats();
   const dash = '—';
   return (
-    <aside className="right-rail" aria-label="Your snapshot">
-      <div className="rail-card mini-stats">
-        <div className="rail-title">YOUR SNAPSHOT <span aria-hidden="true">↗</span></div>
-        <div className="mini-stat"><div className="mini-stat-icon purple" aria-hidden="true"><Flame size={17} /></div><div><strong>{stats ? `${stats.current_streak} ${stats.current_streak === 1 ? 'day' : 'days'}` : dash}</strong><span>Current streak</span></div></div>
-        <div className="mini-stat"><div className="mini-stat-icon gold" aria-hidden="true"><Trophy size={17} /></div><div><strong>{stats?.week_rank ? `#${stats.week_rank}` : dash}</strong><span>{stats?.week_rank ? 'This week’s rank' : 'Score this week to rank'}</span></div></div>
-        <div className="mini-stat"><div className="mini-stat-icon blue" aria-hidden="true"><ChartNoAxesCombined size={17} /></div><div><strong>{stats?.win_rate != null ? `${stats.win_rate}%` : dash}</strong><span>Win rate{stats?.played ? ` (${stats.played} played)` : ''}</span></div></div>
-        <Link className="rail-link" href="/stats">View all statistics <span aria-hidden="true">→</span></Link>
+    <aside className="stats-strip" aria-label="Your snapshot">
+      <div className="strip-tiles">
+        <div className="strip-tile">
+          <strong>{stats ? <>{stats.current_streak} <span aria-hidden="true">🔥</span></> : dash}</strong>
+          <span>Streak</span>
+        </div>
+        <div className="strip-tile">
+          <strong>{stats?.week_rank ? <>#{stats.week_rank}<span className="sr-only-live"> rank</span></> : dash}</strong>
+          <span>This week</span>
+        </div>
+        <div className="strip-tile">
+          <strong>{stats?.win_rate != null ? `${stats.win_rate}%` : dash}</strong>
+          <span>Win rate</span>
+        </div>
       </div>
-      <div className="rail-card week-card">
-        <div className="rail-title">THIS WEEK <CalendarDays size={15} aria-hidden="true" /></div>
+      <div className="strip-week">
         <RailWeek week={stats?.week} />
-        <p>{stats ? `${stats.week_points} ${stats.week_points === 1 ? 'point' : 'points'} this week. One new soundtrack every day.` : 'One new soundtrack every day. Keep your streak alive.'}</p>
+        <p>{stats ? `${stats.week_points} ${stats.week_points === 1 ? 'point' : 'points'} this week.` : 'One new soundtrack every day.'} <Link className="rail-link" href="/stats">View all statistics <span aria-hidden="true">→</span></Link></p>
       </div>
     </aside>
   );

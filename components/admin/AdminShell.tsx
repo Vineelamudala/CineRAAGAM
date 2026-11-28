@@ -42,7 +42,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
           <Link href="/admin" className="flex items-center gap-2.5 text-text no-underline">
             <span className="brand-mark h-8! w-8! rounded-[10px]!" aria-hidden="true"><AudioLines size={16} /></span>
-            <span className="text-[15px] font-extrabold tracking-[-0.04em]">cineraagam <span className="font-mono text-[10px] font-normal tracking-[0.2em] text-muted">ADMIN</span></span>
+            <span className="text-[15px] font-extrabold tracking-[-0.04em]">cine<span lang="te" className="te-word brand-te">రాగం</span> <span className="font-mono text-[10px] font-normal tracking-[0.2em] text-muted">ADMIN</span></span>
           </Link>
           <nav aria-label="Admin" className="flex flex-1 flex-wrap gap-1">
             {NAV.map(({ href, label, icon: Icon }) => {

@@ -86,9 +86,7 @@ export function DailyGame({ date }: { date?: string }) {
         }
       }
       if (p.status === 'playing') {
-        const nextClue = clueInfo(p.current_clue);
-        const worth = p.mode === 'time_travel' ? nextClue.difficulty : `${nextClue.difficulty} · ${nextClue.points} ${nextClue.points === 1 ? 'point' : 'points'}`;
-        const text = `Clue ${nextClue.number} (${worth}) is unlocked. Listen and guess again.`;
+        const text = `Clue ${p.current_clue} is unlocked.`;
         setFeedback(movie
           ? { tone: 'wrong', title: `Not quite: “${movie.title}” isn’t the movie.`, text }
           : { tone: 'skip', title: `Clue ${clue} skipped.`, text });
@@ -139,59 +137,43 @@ export function DailyGame({ date }: { date?: string }) {
           <button className="submit-button h-9!" onClick={() => { setListenClue(null); setMessage(''); setFeedback(null); reload(); }}>LOAD IT</button>
         </div>
       )}
-      <div className="game-card-head">
-        <div>
-          <div className="challenge-label">
-            {timeTravel ? 'TIME TRAVEL' : 'TODAY’S CHALLENGE'} <span>•</span> #{String(state.number).padStart(3, '0')}
-            {timeTravel && <> <span>•</span> {formatDate(state.date).toUpperCase()}</>}
-          </div>
-          <h2 id="challenge-title">The mystery soundtrack</h2>
-        </div>
-        {!finished && (
-          <div className="difficulty-wrap clue-badge">
-            <span>CLUE {current.number}</span>
-            <strong>{timeTravel ? current.difficulty : `${current.difficulty} · ${current.points} ${current.points === 1 ? 'pt' : 'pts'}`}</strong>
-          </div>
-        )}
-      </div>
-
-      <p className="m-0 mt-3 text-[12px] leading-relaxed text-muted">
-        <strong className="text-text">3 BGMs / song interludes</strong> from one Telugu movie, played one by one, from hard to easy. Guess the movie!
-      </p>
-
+      <h2 id="challenge-title" className="sr-only-live">
+        {timeTravel ? `Time Travel #${state.number}, ${formatDate(state.date)}` : `Today’s challenge #${state.number}`}: the mystery soundtrack
+      </h2>
       {timeTravel && (
-        <p className="m-0 mt-3 text-[11px] text-muted">Time Travel is just for fun: no points, and it never affects leaderboards or streaks.</p>
+        <div className="tt-head">
+          <div className="challenge-label">TIME TRAVEL <span>•</span> #{String(state.number).padStart(3, '0')} <span>•</span> {formatDate(state.date).toUpperCase()}</div>
+          <p>Time Travel is just for fun: no points, and it never affects leaderboards or streaks.</p>
+        </div>
       )}
 
-      <ol className="clip-progress" aria-label="Clues">
+      {/* Clue tabs: past clues show the result (tap to replay), the current one its difficulty and points. */}
+      <ol className="clue-tabs" aria-label="Clues">
         {CLUES.map(({ number, difficulty }) => {
           const result = resultFor(number);
           const isCurrent = !finished && number === currentClue;
           const canListen = unlocked(number);
           const listening = audioClue === number;
-          const label = result === 'correct' ? <Check size={13} aria-label="solved" />
-            : result === 'wrong' ? <X size={13} aria-label="wrong" />
-            : result === 'skipped' ? <SkipForward size={12} aria-label="skipped" />
-            : `0${number}`;
+          const icon = result === 'correct' ? <Check size={14} aria-label="solved" />
+            : result === 'wrong' ? <X size={14} aria-label="wrong" />
+            : result === 'skipped' ? <SkipForward size={13} aria-label="skipped" />
+            : null;
+          const title = isCurrent
+            ? <span className="clue-badge"><span>CLUE {number}</span><strong>{timeTravel ? current.difficulty : `${current.difficulty} · ${current.points} ${current.points === 1 ? 'pt' : 'pts'}`}</strong></span>
+            : <span>CLUE {number}</span>;
+          const tone = isCurrent ? 'is-current' : result ? `is-${result}` : canListen ? 'is-open' : 'is-locked';
           return (
-            <li key={number} className={`clip-step ${isCurrent ? 'current' : result ? 'passed' : ''} ${result && result !== 'correct' ? 'missed' : ''}`} aria-current={isCurrent ? 'step' : undefined}>
+            <li key={number} className={`clue-tab ${tone}${listening ? ' is-listening' : ''}`} aria-current={isCurrent ? 'step' : undefined}>
               {canListen && !listening ? (
-                <button
-                  type="button"
-                  className="step-listen flex cursor-pointer items-center gap-[inherit] border-0 bg-transparent p-0 text-inherit"
-                  onClick={() => setListenClue(number)}
-                  aria-label={`Listen to clue ${number} (${difficulty}) again`}
-                >
-                  <span className="step-number">{label}</span>
-                  <span className="step-title">CLUE {number}</span>
+                <button type="button" onClick={() => setListenClue(number)} aria-label={`Listen to clue ${number} (${difficulty}) again`}>
+                  {icon}{title}
                 </button>
               ) : (
-                <>
-                  <span className="step-number">{label}</span>
-                  <span className="step-title">CLUE {number}<span className="sr-only-live"> ({difficulty}){listening ? ', playing' : ''}</span></span>
-                </>
+                <div>
+                  {icon}{title}
+                  {!isCurrent && <span className="sr-only-live"> ({difficulty}){listening ? ', playing' : ''}</span>}
+                </div>
               )}
-              <span className="step-line" aria-hidden="true" />
             </li>
           );
         })}

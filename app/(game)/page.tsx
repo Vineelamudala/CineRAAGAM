@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { CalendarDays, CircleHelp, ListMusic, Trophy } from 'lucide-react';
 import { Countdown } from '@/components/Countdown';
 import { DailyGame } from '@/components/game/DailyGame';
 import { RightRail } from '@/components/RightRail';
@@ -8,46 +6,26 @@ import { RightRail } from '@/components/RightRail';
 // The home page is the one main address search engines should show.
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
-const MORE_WAYS = [
-  { href: '/time-travel', icon: CalendarDays, title: 'Time Travel', text: 'Revisit past challenges' },
-  { href: '/leaderboard', icon: Trophy, title: 'Leaderboard', text: 'See how you rank' },
-  { href: '/how-to-play', icon: CircleHelp, title: 'How to play', text: 'Learn the rules' },
-];
-
+/** "Concert Hall": a centred masthead, then one centred stage with the game and your stats below it. */
 export default function TodayPage() {
   return (
     <>
-      {/* Centred masthead: the brand written like the logo ("cine" + రాగం, raagam in Telugu). */}
       <header className="hero-masthead">
-        <p className="hero-brand">cine<span lang="te" className="te-word">రాగం</span></p>
+        {/* The brand written like the logo: "cine" + రాగం (raagam) in Telugu. */}
+        <h1 className="hero-brand">cine<span lang="te" className="te-word">రాగం</span><span className="sr-only-live"> (Cineraagam)</span></h1>
         <div className="eyebrow">
           <span className="eyebrow-line" aria-hidden="true" /> THE DAILY TELUGU MUSIC CHALLENGE <span className="eyebrow-line" aria-hidden="true" />
         </div>
+        <p className="welcome-copy">Three music clues. One Telugu movie. How well do you know your cinema?</p>
+        <Countdown />
+        {/* Asked for by the owner so new players know how a day works. */}
+        <p className="how-line">3 BGMs / song interludes from one Telugu movie, played one by one, from hard to easy.</p>
       </header>
 
-      <section className="welcome-row">
-        <div>
-          <h1>Hear it. <em>Feel it.</em><br />Name that movie.</h1>
-          <p className="welcome-copy">Three music clues. One Telugu movie. How well do you know your cinema?</p>
-        </div>
-        <Countdown />
-      </section>
-
-      <div className="game-layout">
+      <div className="stage">
         <DailyGame />
         <RightRail />
       </div>
-
-      <nav className="bottom-strip" aria-label="More ways to play">
-        <div className="bottom-strip-title"><ListMusic size={16} aria-hidden="true" /> MORE WAYS TO PLAY</div>
-        {MORE_WAYS.map(({ href, icon: Icon, title, text }) => (
-          <Link key={href} href={href}>
-            <Icon size={17} aria-hidden="true" />
-            <span><strong>{title}</strong><small>{text}</small></span>
-            <b aria-hidden="true">→</b>
-          </Link>
-        ))}
-      </nav>
     </>
   );
 }

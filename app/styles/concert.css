@@ -1,0 +1,240 @@
+/* ==========================================================
+   CONCERT HALL in SANDALWOOD (chosen by the owner, 2026-11-29)
+   - Sandalwood palette: warm deep brown + soft sandal-cream, wrong
+     answers in a gentle rose (no gold, no red)
+   - Concert Hall layout: menu in a slim top bar (a slide-out drawer on
+     phones/tablets), one centred stage, stats strip under the game
+   - Instrument line-art wallpaper (public/instruments.svg)
+   - Quote band above the footer (player pages only; not the admin)
+   Loaded last. Presentation only.
+   ========================================================== */
+:root {
+  --sw-bg: #12100d;
+  --sw-card: #1b1814;
+  --sw-card-2: #221e19;
+  --sw-line: #2e2923;
+  --sw-text: #f4eee5;
+  --sw-muted: #a99d8b;
+  --sw-accent: #e3d2b4;
+  --sw-accent-2: #c9b38e;
+  --sw-on: #1c160d;
+  --sw-rose: #f2b7b5;
+  --sw-rose-bg: #281b1c;
+  --sw-rose-line: #563538;
+
+  /* The older theme layers read these; point them at Sandalwood. */
+  --gold: #e3d2b4;
+  --foil: linear-gradient(110deg, #efe3cc 0%, #d6c19c 55%, #e9dcc4 100%);
+  --foil-glow: #e3d2b42e;
+  --foil-line: #5a4d3a8c;
+  --tone-100: #f3e8d4; --tone-200: #e3d2b4; --tone-300: #cdb994; --tone-400: #b9a27a;
+  --tone-500: #9c8662; --tone-600: #7d6a4c; --tone-ink: #1c160d;
+  --panel-warm: #241e17; --panel-deep: #15120e; --theatre-black: #12100d;
+}
+html, body { background: var(--sw-bg); }
+
+/* ---- Instrument wallpaper behind the player pages ---- */
+.app-shell { position: relative; isolation: isolate; background: var(--sw-bg); }
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/instruments.svg') 0 0 / 560px 420px repeat;
+  opacity: 0.06;
+}
+
+/* ---- Top bar: logo · menu · streak and actions ---- */
+.topbar { justify-content: flex-start; gap: 18px; height: 70px; border-color: var(--sw-line); }
+.top-logo { display: flex; align-items: center; gap: 10px; color: var(--sw-text); text-decoration: none; flex: none; }
+.top-logo .brand-mark { width: 34px; height: 34px; border-radius: 10px; flex: none; }
+.top-logo-name { font: 700 19px/1 var(--font-dm-sans), system-ui, sans-serif; letter-spacing: -0.04em; white-space: nowrap; }
+.top-logo-name .te-word, .brand-name .te-word, .brand-te {
+  background: var(--foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.top-nav { flex: 1; display: flex; justify-content: center; gap: 26px; }
+.top-nav a { color: var(--sw-muted); font-size: 13.5px; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+.top-nav a:hover { color: var(--sw-text); }
+.top-nav a.active { color: var(--sw-text); font-weight: 600; border-bottom-color: var(--sw-accent); }
+.top-nav a:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 4px; border-radius: 4px; }
+.top-actions { flex: none; margin-left: auto; }
+.top-streak { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border: 1px solid var(--sw-line); border-radius: 999px; background: #1b1814cc; font-size: 13px; }
+.topbar .top-streak > span { display: inline; font-size: 14px; line-height: 1; }
+.top-streak strong { color: var(--sw-text); font: 700 14px/1 var(--font-dm-sans), system-ui, sans-serif; }
+
+/* Wide screens: the menu is in the top bar, so the sidebar is not needed. */
+@media (min-width: 901px) {
+  .sidebar { display: none; }
+  .mobile-menu { display: none; }
+}
+/* Phones and small tablets: the sidebar becomes the slide-out menu. */
+@media (max-width: 900px) {
+  .top-nav { display: none; }
+  .mobile-menu { display: grid; }
+  .top-logo { margin: 0 auto; }
+  .top-logo .brand-mark { width: 30px; height: 30px; }
+  .top-logo-name { font-size: 17px; }
+  .top-actions { margin-left: 0; gap: 8px; }
+  .top-streak { height: 32px; padding: 0 11px; }
+  .sidebar { position: fixed; z-index: 15; left: -290px; top: 0; bottom: 0; width: 262px; height: 100vh; transition: left .25s; box-shadow: 15px 0 50px #0007; }
+  .sidebar.sidebar-open { left: 0; }
+  .mobile-close { display: grid; }
+  .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 14; background: #000a; backdrop-filter: blur(2px); border: 0; padding: 0; }
+}
+@media (max-width: 420px) {
+  .top-logo-name { font-size: 15px; }
+  .top-logo .brand-mark { display: none; }
+}
+.sidebar { background: #15120ef2; border-color: var(--sw-line); }
+
+/* ---- Centred content column ---- */
+#main { max-width: 980px; margin: 0 auto; }
+
+/* ---- Home masthead and the stage ---- */
+.hero-masthead { padding: 34px 0 6px; }
+.hero-masthead .welcome-copy { margin: 12px auto 0; max-width: 540px; text-align: center; color: var(--sw-muted); }
+.hero-masthead .how-line { margin: 12px auto 0; max-width: 540px; text-align: center; color: var(--sw-muted); font-size: 12px; opacity: 0.85; }
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--sw-line);
+  background: #e3d2b40d;
+  font: 500 12px var(--font-dm-mono), monospace;
+  color: var(--sw-muted);
+}
+.countdown-pill strong { color: var(--sw-text); font-weight: 500; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.countdown-pill strong { font-weight: 700; }
+.stage { max-width: 700px; margin: 22px auto 0; display: grid; gap: 16px; }
+
+/* ---- Game card: clue tabs on top, full-width guess box and button ---- */
+.game-card:before { display: none; }
+.tt-head { margin-bottom: 14px; }
+.tt-head p { margin: 6px 0 0; font-size: 11.5px; color: var(--sw-muted); }
+.clue-tabs { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.clue-tab > button, .clue-tab > div {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--sw-line);
+  background: transparent;
+  color: var(--sw-muted);
+  font: 700 12px/1.25 var(--font-dm-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.clue-tab > button { cursor: pointer; transition: filter .15s, border-color .15s; }
+.clue-tab > button:hover { filter: brightness(1.15); }
+.clue-tab > button:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
+.clue-tab .clue-badge { display: contents; }
+.clue-tabs .clue-tab .clue-badge strong { font: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background: none; padding: 0; }
+.clue-tabs .clue-tab .clue-badge span { font: inherit; color: inherit; }
+.clue-tab .clue-badge strong::before { content: '· '; }
+.clue-tab.is-current > div, .clue-tab.is-current > button { background: var(--foil); border-color: transparent; color: var(--sw-on); box-shadow: 0 6px 22px #e3d2b41f; }
+.clue-tab.is-wrong > button, .clue-tab.is-wrong > div { background: var(--sw-rose-bg); border-color: var(--sw-rose-line); color: var(--sw-rose); }
+.clue-tab.is-skipped > button, .clue-tab.is-skipped > div { background: #1b1712; border-color: #4a3f30; color: var(--sw-accent); }
+.clue-tab.is-correct > button, .clue-tab.is-correct > div { background: #121a14; border-color: #2f4a36; color: #a9d8b0; }
+.clue-tab.is-open > button { color: var(--sw-text); }
+.clue-tab.is-listening:not(.is-current) > div { box-shadow: 0 0 0 2px var(--sw-accent) inset; }
+.game-card .guess-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.game-card .guess-row .submit-button { width: 100%; height: 48px; font-size: 12px; letter-spacing: 0.16em; }
+.game-card .input-hint { display: none; }
+@media (max-width: 620px) {
+  .clue-tabs .clue-tab .clue-badge strong { flex-basis: 100%; white-space: nowrap; font-size: 10px; letter-spacing: 0.04em; }
+  .clue-tabs .clue-tab .clue-badge strong::before { content: none; }
+}
+@media (max-width: 420px) {
+  .clue-tab > button, .clue-tab > div { font-size: 11px; padding: 6px 4px; letter-spacing: 0.05em; }
+}
+
+/* ---- Stats strip under the game ---- */
+.stats-strip { display: grid; gap: 10px; }
+.strip-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.strip-tile { background: #1b1814e6; border: 1px solid var(--sw-line); border-radius: 14px; padding: 13px 10px; text-align: center; display: grid; gap: 4px; }
+.strip-tile strong { font: 700 22px/1.1 var(--font-dm-sans), system-ui, sans-serif; color: var(--sw-text); }
+.strip-tile > span { font-size: 11px; color: var(--sw-muted); }
+.strip-week { padding: 4px 6px 0; }
+.strip-week .week-days { margin: 0 0 10px; }
+.strip-week p { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 12px; color: var(--sw-muted); }
+.strip-week .rail-link { display: inline; width: auto; padding: 0; font-size: 12px; color: var(--sw-accent); }
+.strip-week .rail-link span { float: none; font-size: 13px; }
+@media (max-width: 620px) {
+  .strip-tiles { gap: 8px; }
+  .strip-tile { padding: 11px 6px; }
+  .strip-tile strong { font-size: 18px; }
+  .strip-tile > span { font-size: 10px; }
+}
+
+/* ---- Quote band above the footer ---- */
+.quote-band {
+  margin: 40px auto 28px;
+  max-width: 760px;
+  padding: 24px 18px 22px;
+  text-align: center;
+  border: 1px solid var(--sw-line);
+  border-radius: 18px;
+  background: #e3d2b40a;
+  display: grid;
+  gap: 6px;
+}
+.quote-band blockquote { margin: 0; font: 700 21px/1.5 var(--font-telugu), 'Noto Sans Telugu', 'Nirmala UI', 'Telugu Sangam MN', sans-serif; color: var(--sw-text); }
+.quote-band blockquote::before { content: '“'; display: block; font: 600 36px/0.6 var(--font-playfair), Georgia, serif; color: var(--sw-accent); margin-bottom: 10px; }
+.quote-band figcaption { font-size: 12.5px; font-style: italic; color: var(--sw-muted); }
+.footer { border-color: var(--sw-line); color: var(--sw-muted); }
+.footer-heart { color: var(--sw-accent); }
+
+/* ---- Sandalwood for the pieces styled with fixed colours ---- */
+.audio-panel.clue-player { background: linear-gradient(160deg, #241e17 0%, #18150f 55%, #12100d 100%); border-color: #e3d2b41f; }
+.cp-glow { background: radial-gradient(45% 55% at 20% 30%, #6b5a40 0%, transparent 70%), radial-gradient(45% 55% at 85% 60%, #3d4a52 0%, transparent 70%); }
+.cp-title { color: var(--sw-text); }
+.cp-status { color: #f4eee599; }
+.cp-icon-button { background: #e3d2b41a; color: var(--sw-text); }
+.cp-icon-button:hover:not(:disabled) { background: #e3d2b42e; }
+.clue-player .waveform i { background: linear-gradient(180deg, #f3e8d4, #cdb994); }
+.cp-range::-webkit-slider-runnable-track { background: linear-gradient(90deg, #e8dac2 var(--progress, 0%), #ffffff26 var(--progress, 0%)); }
+.cp-range::-moz-range-progress { background: #e8dac2; }
+.cp-range::-webkit-slider-thumb { background: var(--sw-text); }
+.cp-range::-moz-range-thumb { background: var(--sw-text); }
+.cp-times { color: #f4eee58c; }
+.clue-player .audio-note { color: #f4eee573; }
+
+.guess-feedback-text { color: #e6dccd; }
+.guess-feedback.is-wrong { background: var(--sw-rose-bg); border-color: var(--sw-rose-line); }
+.guess-feedback.is-wrong strong { color: var(--sw-rose); }
+.guess-feedback.is-wrong .guess-feedback-icon { background: #cf7572; color: #fff; }
+.guess-feedback.is-skip { background: #201b14; border-color: #4a3f30; }
+.guess-feedback.is-skip strong { color: var(--sw-accent); }
+.guess-feedback.is-skip .guess-feedback-icon { background: #b9a27a; color: var(--sw-on); }
+.guess-history li, .guess-history-chip { border-color: #463132; color: var(--sw-rose); background: #1e1616; }
+.guess-history li.is-skipped, .guess-history-chip.is-skipped { border-color: #4a3f30; color: var(--sw-accent); background: #1b1712; }
+.guess-history li.is-correct, .guess-history-chip.is-correct { border-color: #2f4a36; color: #a9d8b0; background: #121a14; }
+.feedback-message { color: var(--sw-accent); }
+
+.name-prompt { border-color: #4a3f30; background: #1d1914; }
+.name-prompt-icon { background: var(--sw-accent); color: var(--sw-on); }
+.name-prompt-text { color: var(--sw-text); }
+.name-prompt-button { background: var(--sw-accent); color: var(--sw-on); }
+
+.reveal-clean h2 { color: var(--sw-text); }
+.reveal-clean .result-score strong { color: var(--sw-text); }
+.reveal-clean.is-missed .reveal-eyebrow { color: var(--sw-text); }
+
+.stat-gold { background: #e3d2b4; }
+.stat-green { background: #a8d5a2; }
+.stat-blue { background: #a9c7e6; }
+.dist-bar-today-miss { background: #cf7572; }
+.week-days > div.lost i, .week-days > div.open i { color: #e3a3a1; border-color: #4f3033; }
