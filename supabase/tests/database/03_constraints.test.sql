@@ -16,7 +16,7 @@ insert into public.movies (id, title) values
   ('d0000000-0000-0000-0000-000000000002', 'RRR');
 insert into public.clips (id, movie_id, storage_path, kind, duration_ms) values
   ('e0000000-0000-0000-0000-000000000001', 'd0000000-0000-0000-0000-000000000001', '0f8fad5b-d9cb-469f-a165-70867728950e.mp3', 'bgm', 5000),
-  ('e0000000-0000-0000-0000-000000000002', 'd0000000-0000-0000-0000-000000000001', '7c9e6679-7425-40de-944b-e07fc1f90ae7.mp3', 'bgm', 30000),
+  ('e0000000-0000-0000-0000-000000000002', 'd0000000-0000-0000-0000-000000000001', '7c9e6679-7425-40de-944b-e07fc1f90ae7.mp3', 'bgm', 45000),
   ('e0000000-0000-0000-0000-000000000003', 'd0000000-0000-0000-0000-000000000001', '16fd2706-8baf-433b-82eb-8c7fada847da.ogg', 'song_interlude', 9000),
   ('e0000000-0000-0000-0000-000000000004', 'd0000000-0000-0000-0000-000000000002', '886313e1-3b8a-5372-9b90-0c9aee199e5d.mp3', 'bgm', 9000);
 
@@ -25,11 +25,11 @@ select throws_ok($$ insert into public.clips (movie_id, storage_path, kind, dura
   values ('d0000000-0000-0000-0000-000000000001', 'a3bb189e-8bf9-3888-9912-ace4e6543002.mp3', 'bgm', 4999) $$,
   '23514', null, 'clips shorter than 5 seconds are rejected');
 select throws_ok($$ insert into public.clips (movie_id, storage_path, kind, duration_ms)
-  values ('d0000000-0000-0000-0000-000000000001', 'a3bb189e-8bf9-3888-9912-ace4e6543002.mp3', 'bgm', 30001) $$,
-  '23514', null, 'clips longer than 30 seconds are rejected');
+  values ('d0000000-0000-0000-0000-000000000001', 'a3bb189e-8bf9-3888-9912-ace4e6543002.mp3', 'bgm', 45001) $$,
+  '23514', null, 'clips longer than 45 seconds are rejected');
 select lives_ok($$ insert into public.clips (movie_id, storage_path, kind, duration_ms)
-  values ('d0000000-0000-0000-0000-000000000001', 'b4cc289e-8bf9-4888-9912-ace4e6543003.mp3', 'bgm', 25000) $$,
-  'a 25-second clip is allowed');
+  values ('d0000000-0000-0000-0000-000000000001', 'b4cc289e-8bf9-4888-9912-ace4e6543003.mp3', 'bgm', 40000) $$,
+  'a 40-second clip is allowed');
 select throws_ok($$ insert into public.clips (movie_id, storage_path, kind, duration_ms)
   values ('d0000000-0000-0000-0000-000000000001', 'jersey-bgm-1.mp3', 'bgm', 8000) $$,
   '23514', null, 'clip file names must be opaque UUIDs (cannot reveal the movie)');

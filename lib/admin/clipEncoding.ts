@@ -4,10 +4,10 @@
  */
 
 export const CLIP_MIN_SEC = 5;
-export const CLIP_MAX_SEC = 30;
+export const CLIP_MAX_SEC = 45;
 export const FADE_SEC = 0.15;
 
-/** Clamp a selection to the file length and the 5–30 s rule. */
+/** Clamp a selection to the file length and the 5–45 s rule. */
 export function clampSelection(start: number, length: number, total: number): { start: number; length: number } {
   const len = Math.min(CLIP_MAX_SEC, Math.max(CLIP_MIN_SEC, length), total);
   const s = Math.min(Math.max(0, start), Math.max(0, total - len));
