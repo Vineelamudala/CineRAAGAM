@@ -17,11 +17,12 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: SITE_NAME,
     url: '/',
-    title: 'Cineraagam — Telugu music, daily',
+    title: 'Cineraagam — The Daily Telugu Music Challenge',
     description,
-    images: [{ url: '/icons/icon-512.png', width: 512, height: 512, alt: 'Cineraagam' }],
+    // Wide link-preview picture (made by scripts/generate-icons.mjs).
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'cineరాగం — The Daily Telugu Music Challenge' }],
   },
-  twitter: { card: 'summary', title: 'Cineraagam — Telugu music, daily', description },
+  twitter: { card: 'summary_large_image', title: 'Cineraagam — The Daily Telugu Music Challenge', description, images: ['/og.png'] },
 };
 
 const SITE_JSON_LD = {
@@ -35,7 +36,7 @@ const SITE_JSON_LD = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: '#12100d',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,

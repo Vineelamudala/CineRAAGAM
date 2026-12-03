@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "Cineraagam — Telugu music, daily",
+  "name": "Cineraagam — The Daily Telugu Music Challenge",
   "short_name": "Cineraagam",
   "description": "A daily Telugu cinema music challenge. Three clues, one movie.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#12100d",
+  "theme_color": "#12100d",
   "categories": ["games", "music", "entertainment"],
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

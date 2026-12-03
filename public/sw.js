@@ -7,7 +7,7 @@
  *  - Hashed build assets: cache-first. Pages: network-first with an offline
  *    fallback. Public catalogue: stale-while-revalidate.
  */
-const VERSION = 'v1';
+const VERSION = 'v2'; // v2: Sandalwood icons (bumping drops the old cached icons)
 const STATIC_CACHE = `cineraagam-static-${VERSION}`;
 const PAGE_CACHE = `cineraagam-pages-${VERSION}`;
 const OFFLINE_URL = '/offline';
