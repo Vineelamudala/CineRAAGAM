@@ -6,7 +6,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Cineraagam — Daily Telugu movie music guessing game', template: '%s · Cineraagam' },
+  title: { default: 'Cineraagam - Daily Telugu movie music guessing game', template: '%s · Cineraagam' },
   description,
   keywords: ['Cineraagam', 'CineRaagam', 'Cine Raagam', 'Telugu movie quiz', 'Telugu BGM quiz', 'guess the Telugu movie', 'Tollywood music game'],
   manifest: '/manifest.webmanifest',
@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: SITE_NAME,
     url: '/',
-    title: 'Cineraagam — The Daily Telugu Music Challenge',
+    title: 'Cineraagam - The Daily Telugu Music Challenge',
     description,
     // Wide link-preview picture (made by scripts/generate-icons.mjs).
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'cineరాగం — The Daily Telugu Music Challenge' }],
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'cineరాగం - The Daily Telugu Music Challenge' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Cineraagam — The Daily Telugu Music Challenge', description, images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', title: 'Cineraagam - The Daily Telugu Music Challenge', description, images: ['/og.png'] },
 };
 
 const SITE_JSON_LD = {
