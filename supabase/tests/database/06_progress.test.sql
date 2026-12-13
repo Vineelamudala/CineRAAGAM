@@ -89,6 +89,23 @@ insert into public.plays (user_id, challenge_id, challenge_date, mode)
 select 'a0000000-0000-0000-0000-00000000000a', c.id, c.challenge_date, 'daily' from public.daily_challenges c, d where c.challenge_date = d.t;
 select is((select current_streak from private.streaks('a0000000-0000-0000-0000-00000000000a')), 5, 'a game in progress today keeps the streak');
 
+-- ---------- streak-protected days ----------
+-- Bob lost T-4. If T-4 is protected, his runs either side join up: 2 + 3 = 5.
+update public.daily_challenges c set streak_protected = true from d where c.challenge_date = d.t - 4;
+select is((select current_streak from private.streaks('b0000000-0000-0000-0000-00000000000b')), 5,
+  'a protected day that was lost does not break the streak');
+select is((select best_streak from private.streaks('b0000000-0000-0000-0000-00000000000b')), 5, '...and the best streak follows');
+select is((select current_streak from private.streaks('a0000000-0000-0000-0000-00000000000a')), 5,
+  'a protected day that was WON still counts as a solved day');
+-- Cara lost today. If today is protected, her streak from yesterday stays at 1.
+update public.daily_challenges c set streak_protected = true from d where c.challenge_date = d.t;
+select is((select current_streak from private.streaks('c0000000-0000-0000-0000-00000000000c')), 1,
+  'losing a protected day today keeps yesterday''s streak');
+select is((select points from public.plays p, d where p.user_id = 'c0000000-0000-0000-0000-00000000000c' and p.challenge_date = d.t), 0::smallint,
+  'protection gives no points');
+update public.daily_challenges set streak_protected = false;
+select is((select current_streak from private.streaks('b0000000-0000-0000-0000-00000000000b')), 3, 'unprotected again: back to normal');
+
 -- ---------- leaderboard (as Cara) ----------
 select set_config('request.jwt.claims', '{"sub":"c0000000-0000-0000-0000-00000000000c","role":"authenticated","is_anonymous":true}', true);
 set local role authenticated;
