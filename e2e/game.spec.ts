@@ -245,6 +245,10 @@ test.describe('navigation', () => {
       await expect(page).toHaveURL(path);
       await expect(page.locator('.quote-band')).toHaveCount(0); // the quote is on Today only
       await expect(page.locator('footer')).toContainText('MADE FOR THE LOVE OF TELUGU CINEMA');
+      // Contact line on every player page, opening the X profile in a new tab.
+      const contact = page.getByRole('link', { name: /@vineeltweetz on X/ });
+      await expect(contact).toHaveAttribute('href', 'https://x.com/vineeltweetz');
+      await expect(contact).toHaveAttribute('target', '_blank');
     }
     await page.goBack();
     await expect(page).toHaveURL('/stats');

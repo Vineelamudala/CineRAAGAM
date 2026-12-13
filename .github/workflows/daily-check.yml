@@ -1,0 +1,55 @@
+# Checks every evening that today's and tomorrow's games are ready:
+# scheduled, published, answer movie switched on, and the answer can be found
+# in the players' search. If anything is wrong the run FAILS, and GitHub emails
+# the repository owner (Settings → Notifications → Actions: "Only notify for
+# failed workflows" must be ticked, with Email selected).
+#
+# The repository is public, so the log never shows the answer — only the date
+# and the reason. Open Admin for details.
+#
+# Uses the same secrets as the daily backup: SUPABASE_URL, SUPABASE_SECRET_KEY.
+name: Daily game check
+
+on:
+  schedule:
+    - cron: '30 12 * * *' # 18:00 IST
+    - cron: '30 16 * * *' # 22:00 IST (second chance, before midnight)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - name: Check configuration
+        id: cfg
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::notice::The game check is not configured yet (missing SUPABASE_URL / SUPABASE_SECRET_KEY). Skipping."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.enabled == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.enabled == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        if: steps.cfg.outputs.enabled == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Check today's and tomorrow's games
+        if: steps.cfg.outputs.enabled == 'true'
+        run: node scripts/daily-check.mts

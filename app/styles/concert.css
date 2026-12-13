@@ -33,9 +33,9 @@
 }
 html, body { background: var(--sw-bg); }
 
-/* ---- Instrument wallpaper behind the player pages ---- */
-.app-shell { position: relative; isolation: isolate; background: var(--sw-bg); }
-.app-shell::before {
+/* ---- Instrument wallpaper behind the player pages and the admin ---- */
+.app-shell, .admin-shell { position: relative; isolation: isolate; background: var(--sw-bg); }
+.app-shell::before, .admin-shell::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -195,6 +195,9 @@ html, body { background: var(--sw-bg); }
 .quote-band blockquote::before { content: '“'; display: block; font: 600 36px/0.6 var(--font-playfair), Georgia, serif; color: var(--sw-accent); margin-bottom: 10px; }
 .quote-band figcaption { font-size: 12.5px; font-style: italic; color: var(--sw-muted); }
 .footer { border-color: var(--sw-line); color: var(--sw-muted); }
+.contact-line { margin: 0 0 14px; text-align: center; font-size: 12px; color: var(--sw-muted); }
+.contact-line a { color: var(--sw-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (hover: hover) { .contact-line a:hover { color: var(--sw-text); } }
 .footer-heart { color: var(--sw-accent); }
 
 /* ---- Sandalwood for the pieces styled with fixed colours ---- */

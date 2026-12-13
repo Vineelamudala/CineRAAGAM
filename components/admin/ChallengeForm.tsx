@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 import { AudioPreview } from './AudioPreview';
 import { MovieSearch, type AdminMovie } from './MovieSearch';
+import { SearchCheck } from './SearchCheck';
 import { Badge, Button, Card, Field, Input, Notice, Select, friendlyError } from './ui';
 import { useAdminDb } from '@/lib/admin/AdminProvider';
 import { istToday } from '@/lib/admin/dates';
@@ -147,6 +148,8 @@ export function ChallengeForm({ challengeId, initialDate, justCreated = false }:
           {movie && castCount === 0 && <div className="mt-3"><Notice tone="warn">No cast yet — add the main cast on the movie page so the reveal shows it.</Notice></div>}
         </Card>
       </div>
+
+      {movie && <SearchCheck movie={{ id: movie.id, title: movie.title, year: movie.release_year ?? undefined }} />}
 
       {movie && (
         <Card title="Clues">

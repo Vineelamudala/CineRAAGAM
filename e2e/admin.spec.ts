@@ -82,6 +82,10 @@ test('admin adds a movie, cast and clips, schedules it, then cleans up', async (
   await page.goto(`/admin/challenges/new?date=${date}`);
   await page.getByLabel('Search movies').fill(title);
   await page.getByRole('button', { name: new RegExp(title) }).click();
+  // The form checks whether players can find this answer in their search.
+  const searchCheck = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Player search check' }) });
+  await expect(searchCheck.getByText(/players can find it|hard to find|not in search/)).toBeVisible();
+  await expect(searchCheck.getByText(/^Typing “/).first()).toBeVisible();
   const slots = ['Clue 1 · Hard (3 points)', 'Clue 2 · Medium (2 points)', 'Clue 3 · Easy (1 point)'];
   for (const [i, label] of slots.entries()) {
     await page.getByLabel(label).selectOption({ index: i + 1 });

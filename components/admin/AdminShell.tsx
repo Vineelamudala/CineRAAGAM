@@ -37,7 +37,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <div className="admin-shell min-h-screen bg-bg text-text">
       <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
           <Link href="/admin" className="flex items-center gap-2.5 text-text no-underline">

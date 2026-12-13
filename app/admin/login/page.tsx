@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="grid min-h-screen place-items-center bg-bg px-5 text-text">
+    <div className="admin-shell grid min-h-screen place-items-center bg-bg px-5 text-text">
       <div className="w-full max-w-[380px] rounded-2xl border border-line bg-panel p-7">
         <div className="mb-6 flex items-center gap-3">
           <span className="brand-mark h-10! w-10! rounded-xl!" aria-hidden="true"><AudioLines size={18} /></span>

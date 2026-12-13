@@ -76,6 +76,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+        <p className="contact-line">
+          For any queries reach out to{' '}
+          <a href="https://x.com/vineeltweetz" target="_blank" rel="noopener noreferrer">
+            @vineeltweetz on X<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
         <footer className="footer">
           <span>© {new Date().getFullYear()} CINERAAGAM</span>
           <span>MADE FOR THE LOVE OF TELUGU CINEMA <span className="footer-heart" aria-hidden="true">♥</span></span>
