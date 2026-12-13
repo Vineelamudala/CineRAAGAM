@@ -57,7 +57,19 @@ describe('searchMovies', () => {
     expect(find('sarainodu')).toEqual(['sarrainodu']);
     expect(find('Saraino')).toEqual(['sarrainodu']);
     expect(find('athidi')).toEqual(['athidhi']);
-    expect(find('sar')).toEqual(['sardar', 'sarrainodu']); // exact prefix both; alphabetical
+    expect(find('sar')).toEqual(['sarrainodu', 'sardar']); // exact prefix both; shorter name first
+  });
+
+  it('keeps a short title visible among many longer ones (Premalu)', () => {
+    const list: MovieOption[] = [
+      ...['Bandham', 'Chesina Pelli', 'Deshapu Yuvarani', 'Donga', 'Drohi', 'Entha Madhuram', 'Kanuka', 'Katha', 'Lekhalu', 'Murthulu']
+        .map((rest, i) => ({ id: `p${i}`, title: `Prema ${rest}` })),
+      { id: 'premalu', title: 'Premalu', year: 2024 },
+      { id: 'pellillu', title: 'Premalu Pellillu', year: 1974 },
+    ];
+    const find = (q: string) => searchMovies(q, list).map(m => m.id);
+    for (const q of ['prema', 'premal', 'premalu', 'Premalu']) expect(find(q)[0], q).toBe('premalu');
+    expect(find('prem')).toContain('premalu');
   });
 
   it('does not use the loose key for very short queries', () => {

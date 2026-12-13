@@ -65,7 +65,10 @@ function namesOf(movie: MovieOption): Names {
  * Autocomplete search. One character matches title/alias prefixes only (to
  * keep the list useful); two or more characters match anywhere. Spelling
  * variants match too (from 3 letters). Ranking: exact prefix, spelling-variant
- * prefix, exact anywhere, spelling-variant anywhere; then alphabetical.
+ * prefix, exact anywhere, spelling-variant anywhere; within each, the shortest
+ * (closest) name first, then alphabetical. Shortest-first keeps a short title
+ * such as "Premalu" visible when typing "prema" instead of burying it under
+ * dozens of longer "Prema …" titles.
  */
 export function searchMovies(query: string, catalog: readonly MovieOption[], limit = 8): MovieOption[] {
   const q = normalizeTitle(query);
@@ -73,19 +76,20 @@ export function searchMovies(query: string, catalog: readonly MovieOption[], lim
   const loose = spellingKey(query);
   const useLoose = loose.length >= 3;
 
-  const scored: { movie: MovieOption; rank: number }[] = [];
+  const scored: { movie: MovieOption; rank: number; length: number }[] = [];
   for (const movie of catalog) {
     const { exact, loose: looseNames } = namesOf(movie);
     let rank = -1;
-    if (exact.some(n => n.startsWith(q))) rank = 0;
-    else if (useLoose && looseNames.some(n => n.startsWith(loose))) rank = 1;
-    else if (q.length >= 2 && exact.some(n => n.includes(q))) rank = 2;
-    else if (useLoose && looseNames.some(n => n.includes(loose))) rank = 3;
-    if (rank >= 0) scored.push({ movie, rank });
+    let hits: string[] = [];
+    if ((hits = exact.filter(n => n.startsWith(q))).length) rank = 0;
+    else if (useLoose && (hits = looseNames.filter(n => n.startsWith(loose))).length) rank = 1;
+    else if (q.length >= 2 && (hits = exact.filter(n => n.includes(q))).length) rank = 2;
+    else if (useLoose && (hits = looseNames.filter(n => n.includes(loose))).length) rank = 3;
+    if (rank >= 0) scored.push({ movie, rank, length: Math.min(...hits.map(n => n.length)) });
   }
 
   return scored
-    .sort((a, b) => a.rank - b.rank || a.movie.title.localeCompare(b.movie.title))
+    .sort((a, b) => a.rank - b.rank || a.length - b.length || a.movie.title.localeCompare(b.movie.title))
     .slice(0, limit)
     .map(s => s.movie);
 }

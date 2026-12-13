@@ -146,7 +146,10 @@ export function parseCatalog(rows: CatalogRow[]): MovieOption[] {
 export function fetchCatalog(supabase: SupabaseClient): Promise<MovieOption[]> {
   catalogPromise ??= (async () => {
     try {
-      const res = await fetch('/api/catalog');
+      // "?v=3" skips list copies saved by older versions of the app (they could be a day old,
+      // so a movie added yesterday was missing). "no-cache" makes the browser check with the
+      // server every time; an unchanged list costs only a tiny "not modified" reply.
+      const res = await fetch('/api/catalog?v=3', { cache: 'no-cache' });
       if (res.ok) return parseCatalog(await res.json());
     } catch { /* fall back below */ }
     const pageSize = 1000;

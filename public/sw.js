@@ -4,10 +4,12 @@
  *  - Only same-origin GET requests are handled. Supabase (auth, game API,
  *    signed audio URLs) is cross-origin and never cached.
  *  - /admin and /api (except the public catalogue) are never cached.
- *  - Hashed build assets: cache-first. Pages: network-first with an offline
- *    fallback. Public catalogue: stale-while-revalidate.
+ *  - Hashed build assets: cache-first. Pages and the public movie catalogue:
+ *    network-first, with the saved copy used only when offline. (The catalogue
+ *    used to be stale-while-revalidate, which showed the PREVIOUS visit's list,
+ *    so a movie added yesterday was missing from the search on today's first visit.)
  */
-const VERSION = 'v2'; // v2: Sandalwood icons (bumping drops the old cached icons)
+const VERSION = 'v3'; // v3: drops catalogue copies saved by the old stale-first rule
 const STATIC_CACHE = `cineraagam-static-${VERSION}`;
 const PAGE_CACHE = `cineraagam-pages-${VERSION}`;
 const OFFLINE_URL = '/offline';
@@ -37,7 +39,7 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (url.pathname === '/api/catalog') {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(networkFirst(request));
     return;
   }
   if (url.pathname.startsWith('/api/')) return;
@@ -54,14 +56,16 @@ async function cacheFirst(request) {
   return response;
 }
 
-async function staleWhileRevalidate(request) {
+/** Always ask the server first (the latest movie list); the saved copy is only for offline. */
+async function networkFirst(request) {
   const cache = await caches.open(STATIC_CACHE);
-  const cached = await cache.match(request);
-  const network = fetch(request).then(response => {
+  try {
+    const response = await fetch(request);
     if (response.ok) cache.put(request, response.clone());
     return response;
-  }).catch(() => cached);
-  return cached || network;
+  } catch {
+    return (await cache.match(request)) || Response.error();
+  }
 }
 
 async function networkFirstPage(request) {

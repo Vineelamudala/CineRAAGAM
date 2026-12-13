@@ -11,7 +11,9 @@ import { serverSupabaseEnv } from '@/lib/supabase/env';
  */
 export const dynamic = 'force-dynamic';
 
-const TTL_MS = 10 * 60 * 1000;
+// Vercel's CDN already keeps the response for 10 minutes; keep the server's own copy short
+// so a newly added movie appears within ~10 minutes, not ~20.
+const TTL_MS = 60 * 1000;
 let cache: { at: number; body: string; etag: string } | null = null;
 
 async function build(): Promise<{ body: string; etag: string }> {
